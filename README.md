@@ -17,6 +17,7 @@ Then install the plugins you want:
 /plugin install preferences@hiroshisuda
 /plugin install docs@hiroshisuda
 /plugin install code@hiroshisuda
+/plugin install testing@hiroshisuda
 ```
 
 To pick up changes after pushing to this repo:
@@ -33,6 +34,7 @@ To pick up changes after pushing to this repo:
 | [gh-stack](https://github.com/github/gh-stack/tree/main/skills/gh-stack) | GitHub's own skill for stacked PRs with the `gh stack` extension, pulled from GitHub's repo and pinned to a commit |
 | [docs](plugins/docs/) | Skill: `writing-docs` (a feature doc for every new feature and an ADR for every major decision, with [templates](plugins/docs/skills/writing-docs/templates/) and the writing rules). A hook lints each `.md` file Claude writes or edits with [vale-ai-tells](https://github.com/tbhb/vale-ai-tells) and sends the findings back to Claude to fix. Needs [Vale](https://vale.sh/docs/install); the first check downloads the style package |
 | [code](plugins/code/) | A SessionStart hook that loads [`CONVENTIONS.md`](plugins/code/CONVENTIONS.md), my coding conventions. Claude writes modular code with strict types, and improves the codebase as it works, such as by removing dead code and merging repeated logic. After each code file Claude writes or edits, a hook formats it and applies automatic fixes, then sends the remaining findings back. The tools are [ruff](https://docs.astral.sh/ruff/) and [ty](https://docs.astral.sh/ty/) for Python, [Prettier](https://prettier.io), [ESLint](https://eslint.org), and `tsc` for TypeScript, and `terraform fmt` and [TFLint](https://github.com/terraform-linters/tflint) for Terraform. It uses the project's own config and tools, falling back to the plugin's strict defaults. Needs [uv](https://docs.astral.sh/uv/) for Python, npm for TypeScript, and Terraform and TFLint for Terraform |
+| [testing](plugins/testing/) | Skill: `writing-tests`, language-neutral rules with a [tooling map](plugins/testing/skills/writing-tests/references/tooling.md) for Python, TypeScript/JavaScript, Go, Rust, Java/Kotlin, C#, and Ruby. Unit tests check only our code: they replace every external dependency with an injected test double, and must cover 100% of lines and branches. A separate integration tier uses real infrastructure and covers only the thin adapters that do the I/O. Coverage exclusions are only for code that sets up a dependency, and each one gives its reason. Test data comes from typed factories with fake defaults, so tests change only when logic or a contract does. After each write, a hook flags inline coverage exclusions with no reason and coverage thresholds that drop, and notes new exclusions. The hook's tests run with `plugins/testing/tests/run.sh`. Needs [jq](https://jqlang.org/download) |
 | [preferences](plugins/preferences/) | A SessionStart hook that loads [`PREFERENCES.md`](plugins/preferences/PREFERENCES.md) into every session: my always-on working preferences |
 
 ## Layout
