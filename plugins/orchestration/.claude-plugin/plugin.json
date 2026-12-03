@@ -6,6 +6,7 @@
     "name": "hiroshisuda"
   },
   "dependencies": [
-    "git"
+    "git",
+    "preferences"
   ]
 }

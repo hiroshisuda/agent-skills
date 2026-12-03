@@ -88,4 +88,4 @@ End with a report:
 
 - Ask workers for short reports, and read their diffs rather than their transcripts, so your context holds the plan and not the details.
 - Update the ledger at every status change, since it's what you resume from after compaction.
-- Workers inherit the plugins' hooks, so the code, testing, docs, and git checks apply to their edits. The code plugin also passes them the coding conventions. Workers can't ask the user, so they report open decisions back to you.
+- Workers inherit the plugins' hooks, so the code, testing, docs, and git checks apply to their edits. The code plugin passes them the coding conventions, and the preferences plugin tells them to report open decisions and missing tools back to you, since they can't ask the user.
