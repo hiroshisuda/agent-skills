@@ -10,7 +10,8 @@ These rules hold in every language and test framework. [references/tooling.md](r
 ## Two tiers
 
 - **Unit tests** check only the code we wrote. They replace every external dependency with a test double, and they alone must reach the coverage bar.
-- **Integration tests** check wiring and contracts against real infrastructure, such as a database, a cloud emulator, or a fixture server. Keep them few. They don't count toward coverage.
+- **Integration tests** check wiring and contracts against real infrastructure, such as a database, a cloud emulator, or a fixture server. Keep them few. Their coverage counts only for adapters.
+- **Adapters** are the thin modules that do the I/O behind an interface, such as the SQL behind a repository or the HTTP calls behind a provider client. They don't make decisions. The integration tier covers them, and unit tests cover everything above them through fakes of their interfaces.
 
 Keep the tiers in separate directories, and point the coverage run at the unit tests only. In a project that mixes them, move a test to its tier when you touch it.
 
@@ -32,7 +33,8 @@ Keep the tiers in separate directories, and point the coverage run at the unit t
 
 - Unit tests cover 100% of lines and branches. Set the coverage tool's thresholds to 100 so CI fails below it. Where a tool can't measure branches, hold lines at 100.
 - Exclude only code that does nothing but set up a dependency. That covers framework entry points, generated code, type-only declarations, provider or client setup, and the composition root that wires services. Never exclude logic, branches, or error handling.
-- Move any decision out of that setup code, such as picking a config value or a retry policy, into a function the unit tests cover.
+- Exclude the adapter directory from unit coverage by path too, with the reason beside it. A second coverage run, over the integration tier, must cover 100% of the adapters.
+- Move any decision out of setup and adapter code, such as picking a config value, a retry policy, or how to map a row, into a function the unit tests cover.
 - Make each exclusion explicit and give its reason:
   - a whole file: a path in the coverage config with a comment giving the reason. If the format has no comments, give it in the project's testing doc
   - a block or line: the language's inline exclusion, with the reason on the same line
