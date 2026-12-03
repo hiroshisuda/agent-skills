@@ -16,6 +16,7 @@
     "git@hiroshisuda": true,
     "preferences@hiroshisuda": true,
     "docs@hiroshisuda": true,
-    "code@hiroshisuda": true
+    "code@hiroshisuda": true,
+    "testing@hiroshisuda": true
   }
 }

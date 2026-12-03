@@ -45,6 +45,12 @@
       "source": "./plugins/code",
       "description": "Coding conventions (modular code, strict types, Claude owns and improves the codebase). After every code write, a hook formats the file, applies automatic fixes, and reports what's left: ruff and ty for Python, Prettier, ESLint, and tsc for TypeScript, terraform fmt and TFLint for Terraform.",
       "version": "0.1.0"
+    },
+    {
+      "name": "testing",
+      "source": "./plugins/testing",
+      "description": "Testing conventions: unit tests that mock and inject every external dependency, 100% line and branch coverage with explicit, reasoned exclusions, and factory-built fake test data. A hook flags coverage pragmas with no reason and lowered coverage thresholds.",
+      "version": "0.1.0"
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "name": "testing",
+  "description": "Testing conventions: unit tests that mock and inject every external dependency, 100% line and branch coverage with explicit, reasoned exclusions, and factory-built fake test data. A hook flags coverage pragmas with no reason and lowered coverage thresholds.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hiroshisuda"
+  }
+}
