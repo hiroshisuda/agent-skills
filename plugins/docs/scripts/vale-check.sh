@@ -15,6 +15,8 @@ case "$file" in
   *) exit 0 ;;
 esac
 [ -f "$file" ] || exit 0
+# Session handoff notes (the handoff plugin) aren't project docs.
+case "$file" in */claude-handoff/*) exit 0 ;; esac
 # check-vale.sh reports a missing vale at session start.
 command -v vale >/dev/null 2>&1 || exit 0
 
