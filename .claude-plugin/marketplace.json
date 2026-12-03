@@ -11,7 +11,7 @@
       "name": "git",
       "source": "./plugins/git",
       "description": "Git conventions: Conventional Commits, feature branching from an up-to-date main, and safe history cleanup. Keeps agents from committing to, pushing, or editing files on main. Blocks non-Conventional PR titles, and badly named branches in cloud sessions. Installs GitHub's gh-stack skill for stacked PRs.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     },
     {
       "name": "gh-stack",
@@ -38,7 +38,7 @@
       "name": "docs",
       "source": "./plugins/docs",
       "description": "Feature docs and ADRs: templates, writing guidelines, and a Vale check (vale-ai-tells) after every Markdown write.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "code",
@@ -56,6 +56,12 @@
       "name": "orchestration",
       "source": "./plugins/orchestration",
       "description": "Run a session as an orchestrator: plan a coding task as a stack of subtasks, dispatch implementer subagents in their own git worktrees, review their work, and integrate it as stacked PRs with gh-stack. Works interactively or unattended.",
+      "version": "0.2.0"
+    },
+    {
+      "name": "handoff",
+      "source": "./plugins/handoff",
+      "description": "Handoff notes that survive context compaction: each session keeps a handoff file outside the working tree that a hook reads back in after compaction, and chosen subagents must leave a note before they finish. Stale notes are pruned.",
       "version": "0.1.0"
     }
   ]
