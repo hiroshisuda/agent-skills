@@ -1,35 +1,55 @@
 #!/usr/bin/env bash
 # Coverage rules shared by the testing plugin's hook and its tests. Source this file; don't run it.
+# To support another stack, add its file names below and its syntax to the patterns, then add tests.
 
-# Code files whose coverage pragmas are checked.
+# Code files whose inline coverage exclusions are checked.
 is_code_file() { # path
   case "$1" in
-    *.py | *.pyi | *.ts | *.tsx | *.mts | *.cts | *.js | *.jsx | *.mjs | *.cjs) return 0 ;;
+    *.py | *.pyi | *.ts | *.tsx | *.mts | *.cts | *.js | *.jsx | *.mjs | *.cjs | \
+      *.go | *.rs | *.cs | *.rb | *.java | *.kt | *.kts) return 0 ;;
   esac
   return 1
 }
 
-# Files that may hold coverage thresholds or exclusions.
+# Files that may hold coverage thresholds or exclusions: coverage tool configs, and CI files
+# that pass thresholds as flags.
 is_coverage_config() { # path
   case "$(basename "$1")" in
-    package.json | pyproject.toml | setup.cfg | tox.ini | .coveragerc | .nycrc | .nycrc.* | .c8rc | .c8rc.* | \
-      jest.config.* | vitest.config.* | vite.config.* | vitest.workspace.*) return 0 ;;
+    pyproject.toml | setup.cfg | tox.ini | .coveragerc | \
+      package.json | .nycrc | .nycrc.* | .c8rc | .c8rc.* | jest.config.* | vitest.config.* | vite.config.* | vitest.workspace.* | \
+      .testcoverage.yml | .testcoverage.yaml | \
+      build.gradle | build.gradle.kts | pom.xml | \
+      *.csproj | Directory.Build.props | *.runsettings | \
+      .simplecov | codecov.yml | .codecov.yml | \
+      .gitlab-ci.yml | Makefile | justfile | Justfile) return 0 ;;
+  esac
+  case "$1" in
+    */.github/workflows/*.yml | */.github/workflows/*.yaml) return 0 ;;
   esac
   return 1
 }
 
-# Print "line: text" for each coverage pragma in file $1 with no reason after it.
+# Print "line: text" for each inline coverage exclusion in file $1 with no reason after it.
 unreasoned_pragmas() { # file
   grep -nE \
-    -e '(istanbul|c8|v8)[[:space:]]+ignore[[:space:]]+(next|if|else|file|start)([[:space:]]+[0-9]+)?([[:space:]]+@preserve)?[[:space:]]*(\*/|$)' \
+    -e '(istanbul|c8|v8)[[:space:]]+ignore[[:space:]]+(next|if|else|file|start)([[:space:]]+[0-9]+)?([[:space:]]+(--[[:space:]]*)?@preserve)?[[:space:]]*(\*/|$)' \
     -e '#[[:space:]]*(pragma|PRAGMA):?[[:space:]]*(no|NO)[[:space:]]*(cover|COVER|branch|BRANCH)[[:space:]]*:?[[:space:]]*$' \
+    -e '//[[:space:]]*coverage-ignore[[:space:]]*$' \
+    -e 'coverage\(off\)\)?\][[:space:]]*$' \
+    -e '\[ExcludeFromCodeCoverage(Attribute)?(\([[:space:]]*\))?\]' \
     "$1"
 }
 
-# Print "key value" for each coverage threshold in the text on stdin.
+# Print "key value" for each coverage threshold in the text on stdin, with the key in lowercase.
+# Covers assignments (`fail_under = 100`, `"lines": 100`), flags (`--fail-under-lines 100`),
+# calls (`minBound(100)`), and XML elements (`<Threshold>100</Threshold>`).
 thresholds() {
-  grep -oE '"?(fail_under|fail-under|lines|branches|functions|statements)"?[[:space:]]*[:=][[:space:]]*[0-9]+(\.[0-9]+)?' |
-    sed -E 's/^"?([a-z_-]+)"?[[:space:]]*[:=][[:space:]]*/\1 /'
+  local keys='cov-fail-under|fail-under-lines|fail-under-regions|fail-under-functions|fail_under|fail-under'
+  keys="$keys|minimum_coverage|minimum|minbound|threshold|statements|functions|branches|branch|lines|line"
+  keys="$keys|total|package|file"
+  grep -oiE "(^|[^a-z0-9_])($keys)['\"]?[[:space:]]*[:=(>]?[[:space:]]*['\"]?[[:space:]]*[0-9]+(\.[0-9]+)?" |
+    sed -E "s/^[^a-zA-Z]*//; s/['\"]?[[:space:]]*[:=(>]?[[:space:]]*['\"]?[[:space:]]*([0-9.]+)$/ \1/" |
+    awk '{ print tolower($1), $2 }'
 }
 
 # Print a line for each threshold that is lower, or gone, in text $2 than in text $1.
@@ -52,5 +72,5 @@ lowered_thresholds() { # old text, new text
 added_exclusions() { # old text, new text
   diff <(printf '%s\n' "$1") <(printf '%s\n' "$2") |
     sed -n 's/^> //p' |
-    grep -E '"!|'"'"'!|omit|exclude|[Ii]gnore[A-Za-z]*Patterns|no cover|istanbul ignore|[cv]8 ignore'
+    grep -iE '"!|'"'"'!|omit|exclud|ignore|add_filter|nocov|no cover|coverage\(off\)'
 }

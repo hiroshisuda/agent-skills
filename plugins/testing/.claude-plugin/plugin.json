@@ -1,6 +1,6 @@
 {
   "name": "testing",
-  "description": "Testing conventions: unit tests that mock and inject every external dependency, 100% line and branch coverage with explicit, reasoned exclusions, and factory-built fake test data. A hook flags coverage pragmas with no reason and lowered coverage thresholds.",
+  "description": "Language-neutral testing conventions: unit tests that mock and inject every external dependency, 100% line and branch coverage with reasoned exclusions only for dependency setup, a separate integration tier, and factory-built fake test data. Includes a tooling map for Python, TypeScript, Go, Rust, JVM, C#, and Ruby, and a hook that flags unexplained coverage exclusions and lowered thresholds.",
   "version": "0.1.0",
   "author": {
     "name": "hiroshisuda"

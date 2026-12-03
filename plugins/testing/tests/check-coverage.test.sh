@@ -26,6 +26,14 @@ pragma_flagged "istanbul with reason" '/* istanbul ignore next -- provider wirin
 pragma_flagged "c8 stop needs no reason" '/* c8 ignore stop */' ""
 pragma_flagged "python with reason" 'main()  # pragma: no cover - entry point' ""
 pragma_flagged "plain code" 'const ignore = next;' ""
+pragma_flagged "vitest @preserve with reason" '/* v8 ignore next -- @preserve provider wiring */' ""
+pragma_flagged "vitest bare @preserve" '/* v8 ignore next -- @preserve */' 1
+pragma_flagged "bare go coverage-ignore" 'if err != nil { // coverage-ignore' 1
+pragma_flagged "go coverage-ignore with reason" 'func main() { // coverage-ignore - entry point' ""
+pragma_flagged "bare rust coverage(off)" '#[cfg_attr(coverage_nightly, coverage(off))]' 1
+pragma_flagged "rust coverage(off) with reason" '#[coverage(off)] // entry point' ""
+pragma_flagged "bare C# attribute" '[ExcludeFromCodeCoverage]' 1
+pragma_flagged "C# attribute with justification" '[ExcludeFromCodeCoverage(Justification = "DI wiring")]' ""
 
 # Thresholds
 jest_old='"coverageThreshold": { "global": { "lines": 100, "branches": 100 } }'
@@ -40,6 +48,28 @@ check "lowered vitest decimal" "lines was 100, now 99.5" "$(lowered_thresholds '
 check "new threshold passes" "" "$(lowered_thresholds '' 'fail_under = 100')"
 check "lower per-file threshold counts" "lines was 100, now 80" \
   "$(lowered_thresholds '"lines": 100' $'"lines": 100\n"./src/a.ts": { "lines": 80 }')"
+
+check "lowered pytest flag" "cov-fail-under was 100, now 95" \
+  "$(lowered_thresholds 'pytest --cov-fail-under=100' 'pytest --cov-fail-under=95')"
+check "lowered llvm-cov flag" "fail-under-lines was 100, now 90" \
+  "$(lowered_thresholds 'cargo llvm-cov --fail-under-lines 100' 'cargo llvm-cov --fail-under-lines 90')"
+check "lowered coverlet element" "threshold was 100, now 80" \
+  "$(lowered_thresholds '<Threshold>100</Threshold>' '<Threshold>80</Threshold>')"
+check "lowered kover bound" "minbound was 100, now 90" "$(lowered_thresholds 'minBound(100)' 'minBound(90)')"
+check "lowered jacoco minimum" "minimum was 1.0, now 0.9" \
+  "$(lowered_thresholds 'minimum = "1.0".toBigDecimal()' 'minimum = "0.9".toBigDecimal()')"
+check "lowered simplecov branch" "branch was 100, now 90" \
+  "$(lowered_thresholds 'minimum_coverage line: 100, branch: 100' 'minimum_coverage line: 100, branch: 90')"
+check "lowered go-test-coverage total" "total was 100, now 95" "$(lowered_thresholds 'total: 100' 'total: 95')"
+check "unrelated numbers ignored" "" "$(lowered_thresholds 'timeout-minutes: 30' 'timeout-minutes: 10')"
+
+# Config files
+config() { check "$1" "$2" "$(is_coverage_config "$1" && echo 1)"; }
+config "repo/pyproject.toml" 1
+config "repo/build.gradle.kts" 1
+config "repo/App/App.csproj" 1
+config "repo/.github/workflows/ci.yml" 1
+config "repo/src/main.py" ""
 
 # Exclusions
 check "new jest negation noted" '    "!src/app/**",' \
