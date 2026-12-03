@@ -11,7 +11,7 @@
       "name": "git",
       "source": "./plugins/git",
       "description": "Git conventions: Conventional Commits, feature branching from an up-to-date main, and safe history cleanup. Keeps agents from committing to, pushing, or editing files on main. Blocks non-Conventional PR titles, and badly named branches in cloud sessions. Installs GitHub's gh-stack skill for stacked PRs.",
-      "version": "0.3.0"
+      "version": "0.3.1"
     },
     {
       "name": "gh-stack",
