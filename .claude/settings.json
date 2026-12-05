@@ -17,6 +17,7 @@
     "preferences@hiroshisuda": true,
     "docs@hiroshisuda": true,
     "code@hiroshisuda": true,
-    "testing@hiroshisuda": true
+    "testing@hiroshisuda": true,
+    "orchestration@hiroshisuda": true
   }
 }

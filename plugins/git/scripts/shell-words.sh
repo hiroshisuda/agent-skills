@@ -7,22 +7,48 @@
 COMMAND_END=$'\x1e'
 
 # Print the words of shell command $1, each NUL-terminated, with COMMAND_END after each simple
-# command. Command separators (newline ; & | && || ( )) split commands.
+# command. Command separators (newline ; & | && || ( )) split commands. Redirections such as
+# 2>&1, >file and &>file are dropped along with their targets.
 shell_words() {
   local LC_ALL=C
-  local s="$1" i=0 n=${#1} c rest part word="" have=0
+  local s="$1" i=0 n=${#1} c rest part word="" have=0 skip=0
+  # Print the word in progress, unless it's a redirection target.
+  end_word() {
+    if ((have)); then
+      ((skip)) || printf '%s\0' "$word"
+      skip=0
+    fi
+    word="" have=0
+  }
   while ((i < n)); do
     c=${s:i:1}
+    if [ "$c" = '&' ] && [ "${s:i+1:1}" = '>' ]; then
+      c='>'
+      ((i++))
+    fi
     case "$c" in
+      '<' | '>')
+        # A word of only digits right before the operator is its file descriptor, as in 2>.
+        if ((have)) && [[ $word =~ ^[0-9]+$ ]]; then
+          word="" have=0
+        fi
+        end_word
+        while [[ ${s:i:1} == [\<\>\|] ]]; do ((i++)); done
+        if [ "${s:i:1}" = '&' ]; then
+          ((i++))
+          while [[ ${s:i:1} == [0-9-] ]]; do ((i++)); done
+        else
+          skip=1
+        fi
+        ;;
       $'\n' | ';' | '&' | '|' | '(' | ')')
-        ((have)) && printf '%s\0' "$word"
-        word="" have=0
+        end_word
+        skip=0
         printf '%s\0' "$COMMAND_END"
         ((i++))
         ;;
       ' ' | $'\t')
-        ((have)) && printf '%s\0' "$word"
-        word="" have=0
+        end_word
         ((i++))
         ;;
       "'")
@@ -85,7 +111,7 @@ shell_words() {
         ;;
     esac
   done
-  ((have)) && printf '%s\0' "$word"
+  end_word
   printf '%s\0' "$COMMAND_END"
 }
 

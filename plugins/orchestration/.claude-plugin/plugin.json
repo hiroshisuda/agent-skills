@@ -1,0 +1,12 @@
+{
+  "name": "orchestration",
+  "description": "Run a session as an orchestrator: plan a coding task as a stack of subtasks, dispatch implementer subagents in their own git worktrees, review their work, and integrate it as stacked PRs with gh-stack. Works interactively or unattended.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hiroshisuda"
+  },
+  "dependencies": [
+    "git",
+    "preferences"
+  ]
+}

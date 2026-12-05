@@ -11,7 +11,7 @@
       "name": "git",
       "source": "./plugins/git",
       "description": "Git conventions: Conventional Commits, feature branching from an up-to-date main, and safe history cleanup. Keeps agents from committing to, pushing, or editing files on main. Blocks non-Conventional PR titles, and badly named branches in cloud sessions. Installs GitHub's gh-stack skill for stacked PRs.",
-      "version": "0.3.0"
+      "version": "0.3.1"
     },
     {
       "name": "gh-stack",
@@ -32,7 +32,7 @@
       "name": "preferences",
       "source": "./plugins/preferences",
       "description": "Always-on personal working preferences, loaded into every session.",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     {
       "name": "docs",
@@ -44,12 +44,18 @@
       "name": "code",
       "source": "./plugins/code",
       "description": "Coding conventions (modular code, strict types, Claude owns and improves the codebase). After every code write, a hook formats the file, applies automatic fixes, and reports what's left: ruff and ty for Python, Prettier, ESLint, and tsc for TypeScript, terraform fmt and TFLint for Terraform.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "testing",
       "source": "./plugins/testing",
       "description": "Language-neutral testing conventions: unit tests that mock and inject every external dependency, 100% line and branch coverage with reasoned exclusions only for dependency setup, a separate integration tier, and factory-built fake test data. Includes a tooling map for Python, TypeScript, Go, Rust, JVM, C#, and Ruby, and a hook that flags unexplained coverage exclusions and lowered thresholds.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "orchestration",
+      "source": "./plugins/orchestration",
+      "description": "Run a session as an orchestrator: plan a coding task as a stack of subtasks, dispatch implementer subagents in their own git worktrees, review their work, and integrate it as stacked PRs with gh-stack. Works interactively or unattended.",
       "version": "0.1.0"
     }
   ]
