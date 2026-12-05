@@ -65,9 +65,17 @@ When a worker reports `blocked` for a reason a stronger model could fix, or revi
 5. Consult the advisor on the plan and its tiers.
 6. Interactive: show the plan and confirm it with AskUserQuestion. Unattended: record it as a decision.
 
-## 2. Keep a ledger
+## 2. Write the ledger to the handoff file
 
-Track each subtask with the task tools (TaskCreate, TaskUpdate), from `pending` through `dispatched`, `in review`, and `integrated` or `blocked`. If they aren't available, keep a ledger file outside the repository, such as in the scratchpad directory. Update it after every change of status: after context compaction, rebuild your state from the ledger, `git log`, and `gh stack view` rather than from memory.
+The handoff plugin gives this session a handoff file at session start, and reads it back in after each context compaction. Write the ledger there:
+
+- the goal, and a link to the feature doc
+- the plan: each subtask with its goal, base, branch, and model tier
+- each subtask's status (`pending`, `dispatched`, `in review`, `integrated`, or `blocked`) and its worker's agent ID, updated when an escalation replaces the worker
+- decisions made and why, and open questions
+- the next step
+
+Update it at every status change, before anything else. After compaction, rebuild your state from it, the worker notes it lists, `git log`, and `gh stack view`, not from the summary. The task tools (TaskCreate, TaskUpdate) can show progress too, but the handoff file is what you resume from.
 
 ## 3. Set up the stack
 
@@ -89,7 +97,7 @@ Work branch: <layer-branch>-work
 Out of scope: <things it must not change>
 ```
 
-Only dispatch a subtask once its base is integrated, so the base commit is final.
+Only dispatch a subtask once its base is integrated, so the base commit is final. Record each worker's agent ID in the ledger next to its subtask. The handoff plugin has every implementer write a note to `agents/<agent ID>.md` next to your handoff file, so you can find a worker's state after compaction.
 
 Don't poll. Each background worker's result arrives as a notification. Meanwhile, review results that have already come in.
 
@@ -122,8 +130,10 @@ End with a report:
 - every assumption and decision, with who made it (you or a worker)
 - interactive: open questions go to the user with AskUserQuestion, not into the report
 
+Once the report is delivered, delete this session's handoff directory (the one holding the handoff file and `agents/`). The run is over, so its notes aren't needed. If you can't, the handoff plugin deletes it once it has been untouched for some days.
+
 ## Long runs
 
 - Ask workers for short reports, and read their diffs rather than their transcripts, so your context holds the plan and not the details.
-- Update the ledger at every status change, since it's what you resume from after compaction.
+- Update the handoff file at every status change, since it's what you resume from after compaction.
 - Workers inherit the plugins' hooks, so the code, testing, docs, and git checks apply to their edits. The code plugin passes them the coding conventions, and the preferences plugin tells them to report open decisions and missing tools back to you, since they can't ask the user.

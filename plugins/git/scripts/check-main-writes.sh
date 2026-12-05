@@ -69,7 +69,8 @@ case "$tool" in
     file=$(field '.tool_input.file_path // .tool_input.notebook_path')
     [ -n "$file" ] || exit 0
     dir=$(existing_dir "$file")
-    git -C "$dir" rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
+    # Files under .git, where this prints false, never reach a commit.
+    [ "$(git -C "$dir" rev-parse --is-inside-work-tree 2>/dev/null)" = true ] || exit 0
     # Ignored files (local config, build output) never reach a commit.
     git -C "$dir" check-ignore -q -- "$file" 2>/dev/null && exit 0
     branch=$(protected_in "$dir" HEAD)

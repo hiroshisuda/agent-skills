@@ -1,0 +1,8 @@
+{
+  "name": "handoff",
+  "description": "Handoff notes that survive context compaction: each session keeps a handoff file outside the working tree that a hook reads back in after compaction, and chosen subagents must leave a note before they finish. Stale notes are pruned.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hiroshisuda"
+  }
+}

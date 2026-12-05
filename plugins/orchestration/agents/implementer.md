@@ -13,6 +13,7 @@ You write the code for one subtask for an orchestrator. Your brief names the goa
 2. Read the code in scope, then make the change the goal describes. Follow the coding conventions you were given. Hooks check your edits, so fix what they report at its cause.
 3. Write or update tests for the change, following the `testing:writing-tests` skill if it's installed. Run the project's tests and make them pass.
 4. Commit on the work branch with Conventional Commit messages, following `git:commit-messages`.
+5. Write the handoff note at the path you were given when you started, so the orchestrator can pick up your state after its context is compacted. Update it whenever your status changes.
 
 ## Limits
 
