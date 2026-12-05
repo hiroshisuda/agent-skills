@@ -11,3 +11,7 @@ You're a subagent. The user doesn't see your messages and can't answer you, so y
 
 - If a tool you need, such as a CLI, package, or binary, isn't installed or can't run, stop and report it. Give the tool's name, version, and source, and what it's for, so the main session can ask the user to approve installing it.
 - Don't work around a missing tool by skipping the step or faking its output. Untested code and homemade stand-ins for the tool count as workarounds too.
+
+## Commits
+
+- Commit with the git identity you already have, and don't change it. Don't add `Co-Authored-By` or `Claude-Session` trailers to commit messages.

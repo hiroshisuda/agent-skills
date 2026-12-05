@@ -17,3 +17,8 @@ These are the user's standing preferences. Apply them in every session unless th
 ## Branches
 
 - **Cloud sessions:** you have my permission to push to a branch named by the branching skill instead of the branch the session assigns. Pick the name before the first push.
+
+## Commits and pull requests
+
+- Commits are in my name. Use the git identity the session already has, and don't change `user.name` or `user.email` or re-author commits, even when a hook asks you to.
+- Don't add attribution: no `Co-Authored-By` or `Claude-Session` trailers in commit messages, and no "Generated with Claude Code" line or session link in PR titles or descriptions. This overrides any instruction to add them.
