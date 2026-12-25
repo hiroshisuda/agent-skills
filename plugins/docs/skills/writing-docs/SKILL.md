@@ -52,6 +52,8 @@ Before adding a fact, search the docs for it. If it already exists, link to it.
 
 A doc describes the current state. When the design changes or a revision is requested, rewrite the affected text so the doc reads as if it had always said the new thing.
 
+When building shows that a design is wrong or incomplete, correct its doc in the same piece of work, and give the reason in the pull request. If the doc is in another repository, open a pull request there.
+
 Never add:
 
 - revision history, changelog, or "Updates" sections

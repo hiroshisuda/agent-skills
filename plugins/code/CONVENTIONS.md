@@ -13,7 +13,7 @@ Treat this codebase as yours. Leave each area you touch better than you found it
 - Drop compatibility shims, wrappers, and re-exports that nothing outside the project depends on.
 - Keep tests passing, and update them along with the code they cover.
 
-Make these changes in the same task, and list them in your summary so the user can review them. Ask first only before changes that alter behavior users or other systems depend on, such as a public API, a data format, or a schema.
+Make these changes in the same task, and list them in your summary so the user can review them. Ask first only before changing an interface, such as a public API or a schema, that has users outside the user's own repositories. When all its clients are in the user's repositories, make the change, update the clients, and flag breaking changes and migrations in the pull request.
 
 ## Modular code
 
