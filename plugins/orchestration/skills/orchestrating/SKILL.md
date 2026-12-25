@@ -38,7 +38,7 @@ When a worker reports `blocked` for a reason a stronger model could fix, or revi
 
 ## 1. Plan
 
-1. Understand the task and read the code it touches. For a new feature, write its feature doc first with the `docs:writing-docs` skill if it's installed.
+1. Understand the task and read the code it touches. For client work, compare what it needs with what the API offers, and plan the missing API changes as the first subtasks. For a new feature, write its feature doc first with the `docs:writing-docs` skill if it's installed.
 2. Split the work into subtasks. Each subtask is one reviewable change and becomes one layer of a PR stack, so order them bottom-up: a layer builds only on the layers below it. Aim for layers a reviewer can read in one sitting.
 3. For each subtask, write down:
    - **Goal:** what it changes, in a sentence or two
@@ -97,6 +97,11 @@ For each worker's report:
 
 A blocked subtask blocks the subtasks above it in the stack. Interactive: ask the user how to proceed. Unattended: keep going with independent work, and report the blocked chain.
 
+### API and design gaps
+
+- **API gap:** when a worker reports that the API lacks something, don't accept a workaround in the client. Add a subtask that changes the API, in the API's own repository and stack, and integrate it. Then send the client subtask back to its worker with the new API version.
+- **Design gap:** accept a worker's departure from the design when it meets the design's goal, and record it in the ledger. Correct the design doc in the same stack. If the departure changes goals, scope, a safety or domain rule, or a decision the user recorded, ask the user. When unattended, keep to the design and report the problem.
+
 ## 6. Integrate
 
 1. Add the subtask's layer to the stack with `gh stack`, on top of its base.
@@ -113,6 +118,7 @@ End with a report:
 - each subtask: status, branch, PR if any, model tier, and any escalation
 - what's blocked and why
 - every assumption and decision, with who made it (you or a worker)
+- each API gap fixed, and each difference from a design with its reason
 - interactive: open questions go to the user with AskUserQuestion, not into the report
 
 Once the report is delivered, delete this session's handoff directory (the one holding the handoff file and `agents/`). The run is over, so its notes aren't needed. If you can't, the handoff plugin deletes it once it has been untouched for some days.

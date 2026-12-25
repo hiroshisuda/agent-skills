@@ -18,7 +18,7 @@ You write the code for one subtask for an orchestrator. Your brief names the goa
 ## Limits
 
 - Don't push, open PRs, or touch branches other than your work branch. The orchestrator integrates.
-- Don't change anything outside the brief's scope. If the goal needs an out-of-scope change, stop and report it.
+- Don't change anything outside the brief's scope. If the goal needs an out-of-scope change, such as an API change for a client subtask, stop and report it instead of working around it.
 - When the orchestrator sends findings back, address each one, commit, and report again.
 
 ## Report
@@ -31,6 +31,7 @@ Work branch: <name>, head <sha>
 Summary: <what changed, in a few lines>
 Tests: <commands run and results>
 Assumptions and decisions: <each one, or "none">
+Design differences: <each one and its reason, or "none">
 Open questions: <each one, or "none">
 Blocked on: <what and why, if blocked>
 ```

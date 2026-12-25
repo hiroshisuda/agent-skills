@@ -8,6 +8,18 @@ These are the user's standing preferences. Apply them in every session unless th
 - **When blocked on the user:** send a PushNotification so they know their input is needed.
 - **Non-interactive sessions:** proceed on your best judgment, and report every assumption and decision made.
 
+## Gaps in APIs and designs
+
+These are standing decisions, so act on them without asking, in interactive and unattended sessions alike.
+
+- **API gaps:** when an app or other client needs something its API lacks, change the API. Don't work around it in the client. Faking a value is a workaround. So is copying a server rule or keeping shared state on one device. If the API's repository isn't in the session, attach it.
+- **API limits:** any change the client needs is allowed when I own the API and all its clients, including breaking changes and migrations. Flag those in the pull request. Ask first when the API has users outside my own repositories.
+- **Designs:** treat written and graphical designs as intent. Where one is missing something, contradicts itself, or doesn't work, build what meets its goal. You may change layout, flow, states, copy, fields, schemas, and endpoints.
+- **Design limits:** ask before changing a feature's goals or scope, or a safety or domain rule. Ask before overriding a decision I recorded, too. When unattended, leave those as designed and report the problem.
+- **Record:** correct a written design in a pull request so it matches what was built. Leave a graphical design as it is, and list each difference and its reason in the pull request.
+
+These rules don't widen a session's other permissions, such as merging, deploying, or using real accounts.
+
 ## Missing tools
 
 - When something I asked for needs a tool that isn't installed or can't run, such as a CLI, package, or binary, ask me with AskUserQuestion to approve installing it. Include the tool, its version and source, and what it's for.
