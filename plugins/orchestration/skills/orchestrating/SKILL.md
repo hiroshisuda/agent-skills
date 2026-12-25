@@ -14,20 +14,6 @@ Check at the start whether the user is watching:
 - **Interactive:** confirm the plan before dispatching, and ask with AskUserQuestion whenever a worker reports an open decision. Send a PushNotification when you're blocked on the user.
 - **Unattended** (non-interactive, scheduled, or the user said not to wait for them): proceed on your best judgment. Record every assumption and decision, yours and the workers', for the final report. Send a PushNotification when the run finishes or can't continue.
 
-## Advisor
-
-This skill needs the advisor, a stronger model that you consult while a cheaper model runs the session. The intended setup is an orchestrator on Sonnet with an Opus advisor.
-
-Before you plan, check that you have the advisor tool, and stop if it's missing. The user turns it on with `/advisor opus`, or with `"advisorModel": "opus"` in their settings. The advisor model must rank at or above the session's model. Interactive: ask the user to turn it on, and send a PushNotification. Unattended: send a PushNotification that says the run needs the advisor, then end.
-
-Consult the advisor:
-
-- after you draft the plan and its model tiers, before you confirm or record it
-- when a subtask escalates or becomes blocked
-- before the final report
-
-Workers inherit the advisor too, so they can consult it on their own.
-
 ## Model tiers
 
 Pick a model for each subtask by the first rule that matches:
@@ -62,8 +48,7 @@ When a worker reports `blocked` for a reason a stronger model could fix, or revi
    - **Branch:** its layer name, following the `git:branching` naming rules
    - **Model:** its tier from [Model tiers](#model-tiers), and the rule that chose it
 4. Mark which subtasks can run in parallel: those that share a base and don't touch the same files.
-5. Consult the advisor on the plan and its tiers.
-6. Interactive: show the plan and confirm it with AskUserQuestion. Unattended: record it as a decision.
+5. Interactive: show the plan and confirm it with AskUserQuestion. Unattended: record it as a decision.
 
 ## 2. Write the ledger to the handoff file
 

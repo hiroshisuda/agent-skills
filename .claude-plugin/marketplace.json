@@ -32,7 +32,7 @@
       "name": "preferences",
       "source": "./plugins/preferences",
       "description": "Always-on personal working preferences, loaded into every session.",
-      "version": "0.5.0"
+      "version": "0.6.0"
     },
     {
       "name": "docs",
@@ -56,7 +56,7 @@
       "name": "orchestration",
       "source": "./plugins/orchestration",
       "description": "Run a session as an orchestrator: plan a coding task as a stack of subtasks, dispatch implementer subagents in their own git worktrees, review their work, and integrate it as stacked PRs with gh-stack. Works interactively or unattended.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "handoff",
